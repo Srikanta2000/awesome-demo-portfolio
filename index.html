@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern Portfolio & Interactive Dashboard - Built with HTML/CSS/JS">
+    <title>Srikanta2000 | Portfolio & Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Particle Canvas Background -->
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo" aria-label="Home">
+                <span class="logo-bracket">&lt;</span>S<span class="logo-text">rikanta</span><span class="logo-bracket">/&gt;</span>
+            </a>
+            <ul class="nav-links" role="menubar">
+                <li role="none"><a href="#hero" role="menuitem" class="nav-link active">Home</a></li>
+                <li role="none"><a href="#dashboard" role="menuitem" class="nav-link">Dashboard</a></li>
+                <li role="none"><a href="#skills" role="menuitem" class="nav-link">Skills</a></li>
+                <li role="none"><a href="#projects" role="menuitem" class="nav-link">Projects</a></li>
+                <li role="none"><a href="#tasks" role="menuitem" class="nav-link">Tasks</a></li>
+                <li role="none"><a href="#contact" role="menuitem" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section" aria-labelledby="hero-heading">
+        <div class="hero-content">
+            <div class="hero-badge animate-fade-in">
+                <span class="badge-dot"></span>
+                Available for Projects
+            </div>
+            <h1 id="hero-heading" class="hero-title animate-slide-up">
+                Hi, I'm <span class="neon-text">Srikanta</span>
+            </h1>
+            <p class="hero-subtitle animate-slide-up-delay">
+                <span class="typing-text" id="typingText"></span><span class="cursor-blink">|</span>
+            </p>
+            <div class="hero-stats animate-fade-up">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="50">0</span>+
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="5">0</span>+
+                    <span class="stat-label">Years Exp</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="100">0</span>%
+                    <span class="stat-label">Passion</span>
+                </div>
+            </div>
+            <div class="hero-buttons animate-fade-up-delay">
+                <a href="#dashboard" class="btn btn-primary">Explore Dashboard</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+        <div class="scroll-indicator" aria-hidden="true">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>Scroll Down</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-section" aria-labelledby="dashboard-heading">
+        <div class="container">
+            <h2 id="dashboard-heading" class="section-title">
+                <span class="title-icon">◈</span> Interactive Dashboard
+            </h2>
+            <p class="section-subtitle">Real-time widgets and analytics</p>
+
+            <div class="dashboard-grid">
+                <!-- Clock Widget -->
+                <div class="widget widget-clock" role="region" aria-label="Clock widget">
+                    <div class="widget-header">
+                        <h3>🕐 Live Clock</h3>
+                        <span class="widget-badge">Real-time</span>
+                    </div>
+                    <div class="clock-display">
+                        <div class="time" id="clockTime">00:00:00</div>
+                        <div class="date" id="clockDate">Loading...</div>
+                        <div class="timezone" id="clockTimezone"></div>
+                    </div>
+                </div>
+
+                <!-- Stats Widget -->
+                <div class="widget widget-stats" role="region" aria-label="Statistics widget">
+                    <div class="widget-header">
+                        <h3>📊 Quick Stats</h3>
+                        <span class="widget-badge">Live</span>
+                    </div>
+                    <div class="stats-display">
+                        <div class="mini-stat">
+                            <div class="mini-stat-value" id="statVisitors">0</div>
+                            <div class="mini-stat-label">Visitors Today</div>
+                        </div>
+                        <div class="mini-stat">
+                            <div class="mini-stat-value" id="statUptime">99.9%</div>
+                            <div class="mini-stat-label">Uptime</div>
+                        </div>
+                        <div class="mini-stat">
+                            <div class="mini-stat-value" id="statResponse">0ms</div>
+                            <div class="mini-stat-label">Response Time</div>
+                        </div>
+                        <div class="mini-stat">
+                            <div class="mini-stat-value" id="statScore">0</div>
+                            <div class="mini-stat-label">Lighthouse Score</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Chart Widget -->
+                <div class="widget widget-chart" role="region" aria-label="Activity chart widget">
+                    <div class="widget-header">
+                        <h3>📈 Activity</h3>
+                        <span class="widget-badge">Weekly</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="activityChart" width="400" height="200" aria-label="Weekly activity bar chart" role="img"></canvas>
+                    </div>
+                </div>
+
+                <!-- Donut Chart Widget -->
+                <div class="widget widget-donut" role="region" aria-label="Skills distribution widget">
+                    <div class="widget-header">
+                        <h3>🎯 Focus Areas</h3>
+                        <span class="widget-badge">Distribution</span>
+                    </div>
+                    <div class="donut-container">
+                        <canvas id="donutChart" width="200" height="200" aria-label="Skills distribution donut chart" role="img"></canvas>
+                        <div class="donut-legend" id="donutLegend"></div>
+                    </div>
+                </div>
+
+                <!-- Weather Widget -->
+                <div class="widget widget-weather" role="region" aria-label="Weather widget">
+                    <div class="widget-header">
+                        <h3>🌤️ Weather</h3>
+                        <span class="widget-badge">Simulated</span>
+                    </div>
+                    <div class="weather-display" id="weatherDisplay">
+                        <div class="weather-icon" id="weatherIcon">☀️</div>
+                        <div class="weather-temp" id="weatherTemp">24°C</div>
+                        <div class="weather-desc" id="weatherDesc">Clear Sky</div>
+                        <div class="weather-details">
+                            <span>💧 <span id="weatherHumidity">65%</span></span>
+                            <span>💨 <span id="weatherWind">12 km/h</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Info Widget -->
+                <div class="widget widget-system" role="region" aria-label="System information widget">
+                    <div class="widget-header">
+                        <h3>💻 System Info</h3>
+                        <span class="widget-badge">Browser</span>
+                    </div>
+                    <div class="system-info" id="systemInfo">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section" aria-labelledby="skills-heading">
+        <div class="container">
+            <h2 id="skills-heading" class="section-title">
+                <span class="title-icon">⚡</span> Technical Skills
+            </h2>
+            <p class="section-subtitle">Technologies I work with daily</p>
+
+            <div class="skills-grid">
+                <!-- Frontend Skills -->
+                <div class="skill-category" role="region" aria-label="Frontend skills">
+                    <h3 class="skill-category-title">Frontend</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">HTML5 / CSS3</span>
+                                <span class="skill-percent">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">JavaScript</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">React / Vue</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">TypeScript</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="80"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend Skills -->
+                <div class="skill-category" role="region" aria-label="Backend skills">
+                    <h3 class="skill-category-title">Backend</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Node.js</span>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Python</span>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="92"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">PostgreSQL</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">REST APIs</span>
+                                <span class="skill-percent">93%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="93"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DevOps Skills -->
+                <div class="skill-category" role="region" aria-label="DevOps skills">
+                    <h3 class="skill-category-title">DevOps & Tools</h3>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Git / GitHub</span>
+                                <span class="skill-percent">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Docker</span>
+                                <span class="skill-percent">82%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="82"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">CI/CD</span>
+                                <span class="skill-percent">87%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="87"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Linux</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section" aria-labelledby="projects-heading">
+        <div class="container">
+            <h2 id="projects-heading" class="section-title">
+                <span class="title-icon">🚀</span> Featured Projects
+            </h2>
+            <p class="section-subtitle">A selection of my best work</p>
+
+            <div class="projects-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web Apps</button>
+                <button class="filter-btn" data-filter="ai">AI / ML</button>
+                <button class="filter-btn" data-filter="tools">Tools</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Project cards populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Task Tracker Section -->
+    <section id="tasks" class="tasks-section" aria-labelledby="tasks-heading">
+        <div class="container">
+            <h2 id="tasks-heading" class="section-title">
+                <span class="title-icon">✅</span> Task Tracker
+            </h2>
+            <p class="section-subtitle">Interactive task management with localStorage</p>
+
+            <div class="task-tracker-widget">
+                <div class="task-input-area">
+                    <input type="text" id="taskInput" placeholder="Add a new task..." aria-label="New task input" maxlength="200">
+                    <select id="taskPriority" aria-label="Task priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button id="addTaskBtn" class="btn btn-primary" aria-label="Add task">
+                        <span>+</span> Add
+                    </button>
+                </div>
+                <div class="task-filters">
+                    <button class="task-filter-btn active" data-task-filter="all">All</button>
+                    <button class="task-filter-btn" data-task-filter="active">Active</button>
+                    <button class="task-filter-btn" data-task-filter="completed">Completed</button>
+                </div>
+                <div class="task-stats">
+                    <span id="taskCount">0 tasks</span>
+                    <span id="taskCompleted">0 completed</span>
+                    <button id="clearCompletedBtn" class="btn btn-small" aria-label="Clear completed tasks">Clear Done</button>
+                </div>
+                <ul class="task-list" id="taskList" role="list" aria-label="Task list">
+                    <!-- Tasks populated by JS -->
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+        <div class="container">
+            <h2 id="contact-heading" class="section-title">
+                <span class="title-icon">📬</span> Get In Touch
+            </h2>
+            <p class="section-subtitle">Let's build something amazing together</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>srikanta@example.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <h4>Location</h4>
+                            <p>India</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🌐</span>
+                        <div>
+                            <h4>GitHub</h4>
+                            <p>github.com/Srikanta2000</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="GitHub">🐙</a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+                        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="social-link" aria-label="YouTube">🎬</a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" aria-label="Contact form">
+                    <div class="form-group">
+                        <label for="contactName">Name</label>
+                        <input type="text" id="contactName" name="name" required aria-required="true" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" name="email" required aria-required="true" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" name="subject" required aria-required="true" placeholder="What's this about?">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" name="message" rows="5" required aria-required="true" placeholder="Your message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message 🚀</button>
+                    <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; <span id="footerYear"></span> Srikanta2000. Built with ❤️ using vanilla HTML, CSS & JavaScript.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+    <!-- Scripts -->
+    <script src="js/particles.js"></script>
+    <script src="js/widgets.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
